@@ -12,8 +12,44 @@ function crearFila(fila) {
       <td>{fila.tipos.join(', ')}</td>
       <td>{String(fila.altura).replace('.', ',')} m</td>
       <td>{String(fila.peso).replace('.', ',')} kg</td>
+        <td>
+          <a href={`/detalle?id=${fila.id}`}>
+            Ver detalle
+          </a>
+        </td>
     </tr>
   );
+}
+
+function crearTarjeta(pokemon){
+    return (
+        <article className="tarjeta-pokemon" key={pokemon.id}>
+          <div className="tarjeta-cabecera">
+            <span className="numero-pokemon">#{String(pokemon.id).padStart(3, '0')}</span>
+            <input type="checkbox" aria-label={'Seleccionar a ' + pokemon.nombre} id={'seleccion-' + pokemon.id} />
+          </div>
+          <img
+            className="imagen-pokemon"
+            src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`}
+            alt={pokemon.nombre}
+          />
+          <h2>{pokemon.nombre}</h2>
+          <p className="tipos-pokemon">{pokemon.tipos.join(', ')}</p>
+          <div className="datos-pokemon">
+            <div>
+              <span>Altura</span>
+              <strong>{String(pokemon.altura).replace('.', ',')} m</strong>
+            </div>
+            <div>
+              <span>Peso</span>
+              <strong>{String(pokemon.peso).replace('.', ',')} kg</strong>
+            </div>
+          </div>
+          <a className="boton-detalle" href={`/detalle?id=${pokemon.id}`}>
+            Ver detalle
+          </a>
+        </article>
+        )
 }
 
 // La plantilla de cada elemento se define en el metodo crearFila.
@@ -41,4 +77,13 @@ export function crearOpcionesTipo(pokemons) {
     opciones.push(<option key={tipo} value={tipo}>{tipo}</option>);
   }
   return opciones;
+}
+
+
+export function crearTarjetas(pokemons){
+    const tarjeta = [];
+    for (const pokemon of pokemons) {
+       tarjeta.push(crearTarjeta(pokemon));
+    }
+    return tarjeta;
 }
